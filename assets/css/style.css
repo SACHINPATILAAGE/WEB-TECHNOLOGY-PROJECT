@@ -1,0 +1,336 @@
+/* =========================================================
+   style.css – Shrinath Vidyalay Grievance System
+   Custom styles layered on top of Bootstrap 5.
+   ========================================================= */
+
+/* ── Root Variables ─────────────────────────────────────── */
+:root {
+    --sv-primary:   #0d6efd;
+    --sv-accent:    #ffc107;
+    --sv-success:   #198754;
+    --sv-danger:    #dc3545;
+    --sv-card-radius: 1rem;
+    --sv-btn-radius:  0.75rem;
+}
+
+/* ── Body ───────────────────────────────────────────────── */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* ── Bigger base font for younger students ──────────────── */
+@media (max-width: 576px) {
+    body { font-size: 1.05rem; }
+    .btn { font-size: 1rem; padding: 0.55rem 1.1rem; }
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+.card {
+    border-radius: var(--sv-card-radius);
+    border: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.13); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn { border-radius: var(--sv-btn-radius); font-weight: 500; }
+.btn-xl { padding: 1rem 2rem; font-size: 1.2rem; }
+
+/* ── Stat Cards on Dashboard ─────────────────────────────── */
+.stat-card {
+    border-left: 5px solid var(--sv-primary);
+    border-radius: var(--sv-card-radius);
+}
+.stat-card.green  { border-left-color: var(--sv-success); }
+.stat-card.yellow { border-left-color: var(--sv-accent); }
+.stat-card.red    { border-left-color: var(--sv-danger); }
+
+.stat-card .stat-icon {
+    font-size: 2.5rem;
+    opacity: 0.25;
+}
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* ── Timeline (Grievance Track) ─────────────────────────── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+.timeline-item { position: relative; padding-bottom: 1.5rem; }
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
+    top: 0.4rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sv-primary);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--sv-primary);
+}
+
+/* ── Navbar brand ────────────────────────────────────────── */
+.navbar-brand { font-size: 1.1rem; }
+
+/* ── Login page hero ─────────────────────────────────────── */
+.login-hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+    color: #fff;
+    border-radius: var(--sv-card-radius);
+    padding: 2.5rem;
+}
+
+/* ── Priority colors on cards ─────────────────────────────── */
+.priority-critical { border-left: 5px solid #6f42c1 !important; }
+.priority-high     { border-left: 5px solid #dc3545 !important; }
+.priority-medium   { border-left: 5px solid #ffc107 !important; }
+.priority-low      { border-left: 5px solid #198754 !important; }
+
+/* ── File upload area ────────────────────────────────────── */
+.upload-area {
+    border: 2px dashed #ced4da;
+    border-radius: var(--sv-card-radius);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.upload-area:hover { border-color: var(--sv-primary); }
+
+/* ── Table responsiveness ────────────────────────────────── */
+.table-responsive { border-radius: var(--sv-card-radius); overflow: hidden; }
+
+/* ── Dark mode adjustments ───────────────────────────────── */
+[data-bs-theme="dark"] .card { box-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+[data-bs-theme="dark"] .timeline::before { background: #495057; }
+
+/* ── Notification badge pulse ────────────────────────────── */
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50%       { transform: translate(-50%, -50%) scale(1.3); }
+}
+.badge.bg-danger { animation: pulse 1.5s infinite; }
+
+/* ── Password strength meter ─────────────────────────────── */
+#pwd-strength-bar { height: 6px; border-radius: 3px; transition: width 0.3s, background 0.3s; }
+
+/* ── Print styles ─────────────────────────────────────────── */
+@media print {
+    .navbar, .app-sidebar, .btn, footer { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* ── App Shell & Sidebar Navigation ──────────────────────── */
+.app-shell {
+    min-height: 0;
+}
+.app-sidebar {
+    width: 255px;
+    flex: 0 0 255px;
+    background: var(--bs-body-bg);
+    border-right: 1px solid var(--bs-border-color);
+    padding: 1rem 0.75rem;
+}
+.app-sidebar .sidebar-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+    padding: 0.5rem 0.75rem 0.25rem;
+}
+.app-sidebar .nav-link,
+.offcanvas .sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--bs-body-color);
+    border-radius: 0.65rem;
+    padding: 0.55rem 0.8rem;
+    font-weight: 500;
+    font-size: 0.93rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.app-sidebar .nav-link:hover,
+.offcanvas .sidebar-nav .nav-link:hover {
+    background-color: rgba(13, 110, 253, 0.08);
+    color: var(--sv-primary);
+}
+.app-sidebar .nav-link.active,
+.offcanvas .sidebar-nav .nav-link.active {
+    background-color: var(--sv-primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+}
+.app-sidebar .sidebar-sublink {
+    padding-left: 2.1rem;
+    font-size: 0.85rem;
+}
+.app-main {
+    min-width: 0;
+}
+
+/* ── Biometric Drop Zone ─────────────────────────────────── */
+.upload-area.bg-primary-subtle {
+    border-color: var(--sv-primary);
+}
+
+/* ── Shrinath Vidyalaya Letterhead (Login Page) ──────────── */
+.sv-letterhead {
+    --ink: #1b1b1b;
+    --maroon: #8a1c17;
+    --red: #c4161c;
+    --gray: #5a5a5a;
+    --orange: #d9692a;
+    --green: #2b7a3d;
+    --paper: #fffefb;
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 14px 22px 12px;
+    border: 1px solid #cfcac0;
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    font-family: "Noto Sans Devanagari", "Mangal", "Segoe UI", sans-serif;
+    color: var(--ink);
+}
+.sv-letterhead .lh-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+.sv-letterhead .left {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.sv-letterhead .motto {
+    flex: 1;
+    text-align: center;
+    color: var(--gray);
+    font-weight: 500;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+.sv-letterhead .motto b {
+    display: block;
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+.sv-letterhead .motto span {
+    color: var(--maroon);
+}
+.sv-letterhead .right {
+    text-align: right;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+.sv-letterhead .trust {
+    text-align: center;
+    font-weight: 800;
+    font-size: clamp(0.78rem, 2.6vw, 1.08rem);
+    margin: 8px 0 4px;
+    color: #222;
+}
+.sv-letterhead .main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.sv-letterhead .logo {
+    flex: 0 0 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #d9d4ca;
+}
+.sv-letterhead .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.sv-letterhead .title {
+    flex: 1;
+    text-align: center;
+}
+.sv-letterhead .title h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3.6vw, 2.1rem);
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--maroon);
+    letter-spacing: 0.01em;
+}
+.sv-letterhead .title p {
+    margin: 4px 0 0;
+    font-weight: 700;
+    font-size: clamp(0.78rem, 2.3vw, 1.02rem);
+    color: var(--ink);
+}
+.sv-letterhead .swoosh {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 2px;
+}
+.sv-letterhead .officers {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 2px;
+    padding: 0 6px;
+}
+.sv-letterhead .off {
+    text-align: center;
+    font-weight: 800;
+}
+.sv-letterhead .off .role {
+    font-size: 0.95rem;
+    color: var(--maroon);
+}
+.sv-letterhead .off .nm {
+    font-size: clamp(0.9rem, 2.8vw, 1.15rem);
+    color: var(--maroon);
+}
+.sv-letterhead .off small {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #222;
+}
+@media (max-width: 560px) {
+    .sv-letterhead { padding: 12px; }
+    .sv-letterhead .lh-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .sv-letterhead .right { text-align: center; }
+    .sv-letterhead .logo { flex-basis: 60px; height: 60px; }
+    .sv-letterhead .officers {
+        flex-direction: column;
+        align-items: center;
+        margin-top: -18px;
+    }
+}

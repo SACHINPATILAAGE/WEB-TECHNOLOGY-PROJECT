@@ -1,0 +1,14 @@
+# uploads/.htaccess
+# VIVA CONCEPT 9 – File/Image Upload:
+# Deny direct browser access to uploaded files.
+# All file downloads must go through download.php which checks authorization.
+# This prevents users from guessing file URLs and accessing restricted data.
+
+# Deny all direct HTTP access
+Order deny,allow
+Deny from all
+
+# Allow nothing to be executed here
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
